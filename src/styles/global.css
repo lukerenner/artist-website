@@ -58,13 +58,13 @@ p {
 }
 
 a {
-  color: #40e0d0;
+  color: #0f766e;
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 a:hover {
-  color: #2ab3a5;
+  color: #0b5a54;
 }
 
 img {
@@ -125,13 +125,13 @@ img {
 }
 
 .btn-primary {
-  background-color: #40e0d0;
+  background-color: #0f766e;
   color: #fff;
 }
 
 .btn-primary:hover {
-  background-color: #2ab3a5;
-  /* Darker shade of #40e0d0 */
+  background-color: #0b5a54;
+  /* Darker shade of the accessible teal */
   color: #fff;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(64, 224, 208, 0.3);
@@ -139,8 +139,8 @@ img {
 
 .btn-secondary {
   background-color: #fff;
-  color: #40e0d0;
-  border: 2px solid #40e0d0;
+  color: #0f766e;
+  border: 2px solid #0f766e;
 }
 
 .btn-secondary:hover {
@@ -179,7 +179,7 @@ input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: #40e0d0;
+  border-color: #0f766e;
 }
 
 textarea {
@@ -356,6 +356,42 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #40e0d0;
+  outline: 2px solid #0f766e;
   outline-offset: 2px;
+}
+
+/* Skip-to-content link (visible on keyboard focus) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background-color: #662b5c;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 0 0 4px 4px;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+  color: #fff;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

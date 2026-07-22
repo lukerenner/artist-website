@@ -4,9 +4,9 @@ import products from '../data/products.json';
 
 <div id="cart-drawer-overlay" class="drawer-overlay"></div>
 
-<div id="cart-drawer" class="cart-drawer" data-products={JSON.stringify(products)}>
+<div id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" data-products={JSON.stringify(products)}>
   <div class="drawer-header">
-    <h2>Your Cart</h2>
+    <h2 id="cart-title">Your Cart</h2>
     <button id="close-drawer" class="close-btn" aria-label="Close Cart">&times;</button>
   </div>
 
@@ -24,7 +24,7 @@ import products from '../data/products.json';
       
       <div id="paypal-button-container" class="paypal-container"></div>
       
-      <div id="payment-message" class="payment-message hidden"></div>
+      <div id="payment-message" class="payment-message hidden" role="status" aria-live="polite" aria-atomic="true"></div>
     </div>
   </div>
 </div>
@@ -98,7 +98,7 @@ import products from '../data/products.json';
     font-size: 2rem;
     line-height: 1;
     cursor: pointer;
-    color: #40e0d0; /* Teal brand color */
+    color: #0f766e; /* Accessible teal */
     transition: color 0.3s ease, transform 0.3s ease;
     padding: 0;
   }
@@ -179,8 +179,8 @@ import products from '../data/products.json';
   }
   
   .qty-btn:hover {
-    border-color: #40e0d0;
-    color: #40e0d0;
+    border-color: #0f766e;
+    color: #0f766e;
   }
 
   .qty-val {
@@ -231,7 +231,7 @@ import products from '../data/products.json';
   }
   
   .subtotal span:last-child {
-    color: #40e0d0; /* Teal for price */
+    color: #0f766e; /* Accessible teal for price */
   }
 
   .payment-message {
@@ -275,17 +275,60 @@ import products from '../data/products.json';
   const products = JSON.parse(drawer?.dataset.products || '[]');
   
   let isPayPalLoaded = false;
+  let lastFocusedEl = null;
+
+  // Collect currently visible, focusable elements inside the drawer
+  function getFocusable() {
+    if (!drawer) return [];
+    const selector = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+    return Array.from(drawer.querySelectorAll(selector))
+      .filter(el => el.offsetParent !== null);
+  }
 
   function toggleDrawer(open) {
     if (open) {
+      lastFocusedEl = document.activeElement;
       drawer?.classList.add('open');
       overlay?.classList.add('open');
+      drawer?.setAttribute('aria-hidden', 'false');
       loadPayPalSDK();
+      // Move keyboard focus into the drawer
+      setTimeout(() => closeBtn?.focus(), 50);
     } else {
       drawer?.classList.remove('open');
       overlay?.classList.remove('open');
+      drawer?.setAttribute('aria-hidden', 'true');
+      // Restore focus to whatever opened the drawer
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
     }
   }
+
+  // Escape to close + focus trap while the drawer is open
+  document.addEventListener('keydown', (e) => {
+    if (!drawer?.classList.contains('open')) return;
+
+    if (e.key === 'Escape') {
+      toggleDrawer(false);
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusable = getFocusable();
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
 
   // Load PayPal SDK dynamically
   function loadPayPalSDK() {
@@ -399,10 +442,10 @@ import products from '../data/products.json';
           <span class="item-name">${item.product.name}</span>
           <span class="item-price">$${item.product.price.toFixed(2)}</span>
           <div class="item-controls">
-            <button class="qty-btn minus">-</button>
+            <button class="qty-btn minus" aria-label="Decrease quantity of ${item.product.name}">-</button>
             <span class="qty-val">${item.qty}</span>
-            <button class="qty-btn plus">+</button>
-            <button class="remove-btn">Remove</button>
+            <button class="qty-btn plus" aria-label="Increase quantity of ${item.product.name}">+</button>
+            <button class="remove-btn" aria-label="Remove ${item.product.name} from cart">Remove</button>
           </div>
         </div>
         <div class="item-total">

@@ -14,7 +14,7 @@ const alphabeticalBooks = [...allBooks].sort((a, b) => a.data.title.localeCompar
 <BaseLayout title="Published Works - Bonnie Bostrom" description="Explore Bonnie Bostrom's collection of published works including poetry, memoirs, and collaborative art books.">
   <Nav />
   
-  <main>
+  <main id="main-content">
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-image">
@@ -190,7 +190,7 @@ const alphabeticalBooks = [...allBooks].sort((a, b) => a.data.title.localeCompar
   }
   
   .quick-link:hover {
-    color: #40e0d0;
+    color: #0f766e;
   }
   
   .books-section {
@@ -245,7 +245,7 @@ const alphabeticalBooks = [...allBooks].sort((a, b) => a.data.title.localeCompar
   .book-price {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #40e0d0;
+    color: #0f766e;
     margin-bottom: 1.5rem;
   }
   
