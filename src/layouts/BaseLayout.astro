@@ -62,5 +62,21 @@ const fullTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <slot />
     <CartDrawer />
+    <script is:inline>
+      // Ensure the page lands on the correct #anchor section, even if lazy-loaded
+      // images shift the layout after the browser's initial fragment scroll.
+      function jumpToHash() {
+        if (location.hash.length > 1) {
+          const el = document.querySelector(location.hash);
+          if (el) {
+            const y = el.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top: y, behavior: 'instant' });
+          }
+        }
+      }
+      jumpToHash();
+      window.addEventListener('load', jumpToHash);
+      window.addEventListener('hashchange', jumpToHash);
+    </script>
   </body>
 </html>
