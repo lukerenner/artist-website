@@ -9,6 +9,7 @@ const booksCollection = defineCollection({
         blurb: z.string(),
         description: z.string(),
         buyUrl: z.string().optional(),
+        amazonUrl: z.string().optional(),
         order: z.number(),
         featured: z.boolean(),
         color: z.string().optional(),
