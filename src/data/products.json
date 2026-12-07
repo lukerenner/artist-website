@@ -94,5 +94,11 @@
         "name": "The Witnesses Project",
         "price": 10.00,
         "currency": "USD"
+    },
+    {
+        "id": "uncommon-constants",
+        "name": "Uncommon Constants",
+        "price": 18.00,
+        "currency": "USD"
     }
 ]
