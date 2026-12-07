@@ -67,14 +67,16 @@ const quickLinkColumns = [0, 1, 2].map((i) => alphabeticalBooks.slice(i * perCol
                 <div class="book-detail-content">
                   <h2>{book.data.title}</h2>
                   <p class="book-description">{book.data.description}</p>
-                  <p class="book-price">${product ? product.price.toFixed(2) : '0.00'}</p>
+                  {product && <p class="book-price">${product.price.toFixed(2)}</p>}
                   <div class="book-actions">
-                    <button 
-                      class="btn btn-primary add-to-cart-btn"
-                      data-id={book.data.slug}
-                    >
-                      Add to Cart
-                    </button>
+                    {product && (
+                      <button 
+                        class="btn btn-primary add-to-cart-btn"
+                        data-id={book.data.slug}
+                      >
+                        Add to Cart
+                      </button>
+                    )}
                     {book.data.amazonUrl && (
                       <a
                         href={book.data.amazonUrl}

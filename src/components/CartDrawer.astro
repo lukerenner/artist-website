@@ -120,7 +120,7 @@ import products from '../data/products.json';
     flex: 1;
   }
   
-  .empty-msg {
+  .cart-items :global(.empty-msg) {
     text-align: center;
     color: #666;
     margin-top: 2rem;
@@ -128,18 +128,18 @@ import products from '../data/products.json';
     font-style: italic;
   }
 
-  .cart-item {
+  .cart-items :global(.cart-item) {
     display: flex;
     margin-bottom: 1.5rem;
     border-bottom: 1px solid #f0f0f0;
     padding-bottom: 1.5rem;
   }
 
-  .item-details {
+  .cart-items :global(.item-details) {
     flex: 1;
   }
 
-  .item-name {
+  .cart-items :global(.item-name) {
     font-family: 'Halant', serif;
     font-weight: 700;
     font-size: 1.2rem;
@@ -149,21 +149,21 @@ import products from '../data/products.json';
     line-height: 1.2;
   }
 
-  .item-price {
+  .cart-items :global(.item-price) {
     color: #666;
     font-size: 0.95rem;
     display: block;
     margin-bottom: 0.5rem;
   }
 
-  .item-controls {
+  .cart-items :global(.item-controls) {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     margin-top: 0.75rem;
   }
 
-  .qty-btn {
+  .cart-items :global(.qty-btn) {
     background: #fff;
     border: 2px solid #e0e0e0;
     width: 28px;
@@ -178,19 +178,19 @@ import products from '../data/products.json';
     transition: all 0.2s ease;
   }
   
-  .qty-btn:hover {
+  .cart-items :global(.qty-btn):hover {
     border-color: #0f766e;
     color: #0f766e;
   }
 
-  .qty-val {
+  .cart-items :global(.qty-val) {
     font-size: 1rem;
     min-width: 24px;
     text-align: center;
     font-weight: 600;
   }
 
-  .remove-btn {
+  .cart-items :global(.remove-btn) {
     background: none;
     border: none;
     color: #999;
@@ -202,11 +202,11 @@ import products from '../data/products.json';
     font-family: 'Nunito Sans', sans-serif;
   }
   
-  .remove-btn:hover {
+  .cart-items :global(.remove-btn):hover {
     color: #e74c3c;
   }
   
-  .item-total {
+  .cart-items :global(.item-total) {
     font-weight: 700;
     margin-left: 1rem;
     color: #662b5c;
