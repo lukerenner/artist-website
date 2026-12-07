@@ -6,5 +6,6 @@
     "description": "Three sci-fi romances by Bonnie Bostrom.",
     "order": 14,
     "featured": false,
-    "color": "#020200"
+    "color": "#020200",
+    "amazonUrl": "https://www.amazon.com/dp/0998627879"
 }
